@@ -1,0 +1,6 @@
+{
+  "name": "CineTrackr",
+  "description": "Personal movie and series tracker with IMDb search integration, watchlist management, ratings, and reviews.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

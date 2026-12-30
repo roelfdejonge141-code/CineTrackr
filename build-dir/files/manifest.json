@@ -1,0 +1,69 @@
+{
+  "id" : "com.cinetrackr.App",
+  "runtime" : "org.gnome.Platform",
+  "runtime-version" : "50",
+  "runtime-commit" : "c82961acd1b26075a73bb98ccffcbee2f6d7ce52bbd0888bdf616b0b073e06a0",
+  "sdk" : "org.gnome.Sdk",
+  "sdk-commit" : "fcf073ab7f1b0ba0543e1bb4272f92c438ac6d4bb8f4c1a71ea79dfc8998cd4b",
+  "build-options" : {
+    "build-args" : [
+      "--share=network"
+    ],
+    "append-path" : "/usr/lib/sdk/rust-stable/bin:/usr/lib/sdk/node22/bin"
+  },
+  "command" : "cinetrackr",
+  "modules" : [
+    {
+      "name" : "cinetrackr",
+      "buildsystem" : "simple",
+      "sources" : [
+        {
+          "path" : "../..",
+          "skip" : [
+            "node_modules",
+            "dist",
+            "rust/target",
+            "build-dir",
+            "repo",
+            ".flatpak-builder",
+            ".git",
+            ".aistudio"
+          ],
+          "type" : "dir"
+        }
+      ],
+      "build-options" : {
+        "env" : {
+          "CARGO_HOME" : "/run/build/cinetrackr/cargo",
+          "npm_config_cache" : "/run/build/cinetrackr/npm-cache"
+        }
+      },
+      "build-commands" : [
+        "npm install --no-audit --no-fund --legacy-peer-deps",
+        "npm run build",
+        "cargo build --release --manifest-path rust/Cargo.toml",
+        "install -Dm755 rust/target/release/cinetrackr /app/bin/cinetrackr",
+        "install -Dm644 linux/flatpak/com.cinetrackr.App.desktop /app/share/applications/com.cinetrackr.App.desktop",
+        "install -Dm644 linux/flatpak/com.cinetrackr.App.metainfo.xml /app/share/metainfo/com.cinetrackr.App.metainfo.xml",
+        "install -Dm644 linux/flatpak/com.cinetrackr.App.svg /app/share/icons/hicolor/scalable/apps/com.cinetrackr.App.svg"
+      ]
+    }
+  ],
+  "sdk-extensions" : [
+    "org.freedesktop.Sdk.Extension.rust-stable",
+    "org.freedesktop.Sdk.Extension.node22"
+  ],
+  "finish-args" : [
+    "--share=ipc",
+    "--share=network",
+    "--socket=wayland",
+    "--socket=fallback-x11",
+    "--device=dri",
+    "--filesystem=xdg-download",
+    "--filesystem=xdg-run/dconf:ro",
+    "--filesystem=~/.config/dconf:ro",
+    "--talk-name=ca.desrt.dconf",
+    "--env=DCONF_USER_CONFIG_DIR=.config/dconf"
+  ],
+  "source-date-epoch" : 1797537164
+}

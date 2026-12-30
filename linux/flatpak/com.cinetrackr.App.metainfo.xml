@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.cinetrackr.App</id>
+  <name>CineTrackr</name>
+  <summary>Track watched movies, TV series, ratings, reviews, and your IMDb watchlist</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <developer id="com.cinetrackr">
+    <name>CineTrackr</name>
+  </developer>
+  <description>
+    <p>
+      CineTrackr lets you search the IMDb catalog for movies and TV series, organize
+      your upcoming watchlist, and keep a separate watched archive with 1-10 ratings,
+      personal reviews, favorites, episode tracking, and JSON backups.
+    </p>
+  </description>
+  <launchable type="desktop-id">com.cinetrackr.App.desktop</launchable>
+  <content_rating type="oars-1.1" />
+  <releases>
+    <release version="1.6.3" date="2026-12-30">
+      <description>
+        <p>Faster, more reliable "More like this" lookups.</p>
+      </description>
+    </release>
+    <release version="1.6.2" date="2026-12-29">
+      <description>
+        <p>"More like this" now respects Wikidata rate limits and shows a clear message when suggestions are temporarily unavailable.</p>
+      </description>
+    </release>
+    <release version="1.6.1" date="2026-12-29">
+      <description>
+        <p>Centered filter controls in the top bar and a more reliable "More like this" lookup.</p>
+      </description>
+    </release>
+    <release version="1.6.0" date="2026-12-29">
+      <description>
+        <p>New "More like this" section in the title details, suggesting similar movies and series that you can add to your watchlist.</p>
+      </description>
+    </release>
+    <release version="1.5.0" date="2026-12-29">
+      <description>
+        <p>The media filter, title search and sort controls now live in the top bar and stay visible while scrolling.</p>
+      </description>
+    </release>
+    <release version="1.4.0" date="2026-12-22">
+      <description>
+        <p>The library grid now adds more columns as the window gets wider.</p>
+      </description>
+    </release>
+    <release version="1.3.0" date="2026-12-19">
+      <description>
+        <p>Added an About dialog, removed the in-app theme switch so the app follows the GNOME light/dark setting, and improved Flatpak integration.</p>
+      </description>
+    </release>
+    <release version="1.2.0" date="2026-12-10">
+      <description>
+        <p>Renamed app to CineTrackr, added Light/Dark mode toggle, and added full TV series seasons &amp; episodes tracking with per-season overviews.</p>
+      </description>
+    </release>
+    <release version="1.1.0" date="2026-12-10">
+      <description>
+        <p>Updated light gallery UI, film-frame icon mark, and Watchlist/Watched tabbed archive.</p>
+      </description>
+    </release>
+  </releases>
+</component>

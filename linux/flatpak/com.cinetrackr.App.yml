@@ -1,0 +1,67 @@
+# CineTrackr — Flatpak manifest (native Rust + WebKitGTK build, no Electron/Node at runtime)
+#
+# Build from the project root:   ./linux/build-flatpak.sh
+#
+# Notes
+#  * GNOME 50 runtime = freedesktop 25.08. It ships webkit2gtk-4.1 + GTK3, which wry/tao need.
+#  * The SDK extension branches (rust-stable, node22) are resolved automatically by flatpak-builder.
+#  * Node is only used at BUILD time to produce dist/ (the frontend that Rust embeds).
+#  * The build uses the network (npm + crates.io). That is fine for a local build,
+#    but Flathub would require offline vendored sources (flatpak-cargo-generator / flatpak-node-generator).
+app-id: com.cinetrackr.App
+runtime: org.gnome.Platform
+runtime-version: '50'
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+  - org.freedesktop.Sdk.Extension.node22
+command: cinetrackr
+
+finish-args:
+  - --share=ipc
+  - --share=network            # IMDb / TVmaze / Wikidata / poster requests
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri               # GPU-accelerated WebKit
+  - --filesystem=xdg-download  # JSON backup export lands in ~/Downloads
+  # Let GTK3/WebKit read GNOME settings (button layout, theme, dark mode, fonts)
+  - --filesystem=xdg-run/dconf:ro
+  - --filesystem=~/.config/dconf:ro
+  - --talk-name=ca.desrt.dconf
+  - --env=DCONF_USER_CONFIG_DIR=.config/dconf
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin:/usr/lib/sdk/node22/bin
+  build-args:
+    - --share=network
+
+modules:
+  - name: cinetrackr
+    buildsystem: simple
+    build-options:
+      env:
+        CARGO_HOME: /run/build/cinetrackr/cargo
+        npm_config_cache: /run/build/cinetrackr/npm-cache
+    build-commands:
+      # 1. Frontend bundle -> dist/ (embedded into the Rust binary by rust-embed)
+      - npm install --no-audit --no-fund --legacy-peer-deps
+      - npm run build
+      # 2. Native binary
+      - cargo build --release --manifest-path rust/Cargo.toml
+      # 3. Install
+      - install -Dm755 rust/target/release/cinetrackr /app/bin/cinetrackr
+      - install -Dm644 linux/flatpak/com.cinetrackr.App.desktop /app/share/applications/com.cinetrackr.App.desktop
+      - install -Dm644 linux/flatpak/com.cinetrackr.App.metainfo.xml /app/share/metainfo/com.cinetrackr.App.metainfo.xml
+      - install -Dm644 linux/flatpak/com.cinetrackr.App.svg /app/share/icons/hicolor/scalable/apps/com.cinetrackr.App.svg
+    sources:
+      - type: dir
+        path: ../..
+        skip:
+          - node_modules
+          - dist
+          - rust/target
+          - build-dir
+          - repo
+          - .flatpak-builder
+          - .git
+          - .aistudio

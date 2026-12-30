@@ -1,0 +1,24 @@
+[package]
+name = "cinetrackr"
+version = "1.6.3"
+edition = "2021"
+description = "CineTrackr standalone desktop movie and TV series tracker"
+
+[dependencies]
+mime_guess = "2.0"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+rust-embed = "8.5"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tao = "0.30"
+tokio = { version = "1.40", features = ["macros", "rt-multi-thread", "sync", "time"] }
+wry = "0.47"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk = "0.18"
+gio = "0.18"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true

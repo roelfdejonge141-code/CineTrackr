@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=CineTrackr
+Comment=Personal movie and series tracker with IMDb integration
+Exec=cinetrackr
+Icon=com.cinetrackr.App
+Terminal=false
+Type=Application
+Categories=AudioVideo;Video;Utility;
+StartupWMClass=CineTrackr

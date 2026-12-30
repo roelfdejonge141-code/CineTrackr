@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --gnome-window-bg: #fafafa;
+  --gnome-header-bg: #ffffff;
+  --gnome-card-bg: #ffffff;
+  --gnome-view-bg: #ffffff;
+  --gnome-surface-subtle: #ebebed;
+  --gnome-surface-hover: rgba(0, 0, 0, 0.055);
+  --gnome-surface-active: rgba(0, 0, 0, 0.1);
+  --gnome-border: rgba(0, 0, 0, 0.1);
+  --gnome-border-strong: rgba(0, 0, 0, 0.18);
+  --gnome-fg: #241f31;
+  --gnome-fg-muted: #5e5c64;
+  --gnome-fg-dim: #77767b;
+  --gnome-accent-bg: #1c71d8;
+  --gnome-accent-hover: #1762be;
+  --gnome-accent-text: #1c71d8;
+  --gnome-destructive-bg: #c01c28;
+  --gnome-destructive-hover: #a51d2d;
+  --gnome-destructive-text: #c01c28;
+  --gnome-success-text: #26a269;
+  --gnome-warning-text: #b45309;
+  --gnome-toast-bg: #2e2e32;
+  --gnome-toast-fg: #ffffff;
+  --gnome-focus-ring: rgba(53, 132, 228, 0.6);
+}
+
+html.dark {
+  --gnome-window-bg: #222226;
+  --gnome-header-bg: #2a2a2e;
+  --gnome-card-bg: #2e2e32;
+  --gnome-view-bg: #1e1e22;
+  --gnome-surface-subtle: #36363c;
+  --gnome-surface-hover: rgba(255, 255, 255, 0.08);
+  --gnome-surface-active: rgba(255, 255, 255, 0.14);
+  --gnome-border: rgba(255, 255, 255, 0.1);
+  --gnome-border-strong: rgba(255, 255, 255, 0.18);
+  --gnome-fg: #ffffff;
+  --gnome-fg-muted: #c0bfbc;
+  --gnome-fg-dim: #9a9996;
+  --gnome-accent-bg: #3584e4;
+  --gnome-accent-hover: #4791eb;
+  --gnome-accent-text: #78aeed;
+  --gnome-destructive-bg: #e01b24;
+  --gnome-destructive-hover: #c01c28;
+  --gnome-destructive-text: #ff7b63;
+  --gnome-success-text: #57e389;
+  --gnome-warning-text: #f8e45c;
+  --gnome-toast-bg: #3a3a40;
+  --gnome-toast-fg: #ffffff;
+  --gnome-focus-ring: rgba(120, 174, 237, 0.7);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--gnome-window-bg);
+    color: var(--gnome-fg);
+    color-scheme: light;
+  }
+
+  html.dark {
+    background-color: var(--gnome-window-bg);
+    color: var(--gnome-fg);
+    color-scheme: dark;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--gnome-window-bg);
+    color: var(--gnome-fg);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--gnome-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
